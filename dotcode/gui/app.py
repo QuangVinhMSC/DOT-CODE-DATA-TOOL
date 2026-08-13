@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import secrets
 import sys
+import warnings
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -52,27 +53,36 @@ _MAX_SEED = 2**31 - 1
 
 
 def _resolve_library_path(project: Project, project_path: Path | None) -> Path:
-    """Resolve ``project.library_path``, which is relative to the project file (§2.8).
+    """Resolve ``project.library_path`` via the shared, caller-agnostic rule (§2.8).
 
-    Falls back to the current working directory when the project has never been saved --
-    that is the CLI's interpretation too, so a project behaves the same either way.
+    Delegates to :func:`dotcode.core.library.resolve_library_path`, which tries an
+    absolute path as-is, then relative to the project file's directory, then relative to
+    the current working directory -- first existing file wins -- so the GUI and the CLI
+    agree on where a project's library lives. The GUI deliberately does not add the
+    packaged default (``data/characters/default.json``) as a further fallback; a missing
+    library must surface as missing, not be silently swapped for the shipped one.
     """
-    raw = Path(project.library_path)
-    if raw.is_absolute():
-        return raw
-    base = project_path.parent if project_path is not None else Path.cwd()
-    return base / raw
+    return core_library.resolve_library_path(project.library_path, project_path)
 
 
 def _load_library_for(project: Project, project_path: Path | None) -> CharacterLibrary:
     """Load the project's library, degrading to an empty one rather than refusing to start.
 
     A missing or corrupt library is a recoverable editing situation -- the user can import
-    one from the File menu -- so it must not be fatal at construction time.
+    one from the File menu -- so it must not be fatal at construction time. It also must
+    not be *silent*: a library that fails to load is warned about, with the path that was
+    tried and the underlying error, so the failure is discoverable instead of showing up
+    only as an empty character list.
     """
+    path = _resolve_library_path(project, project_path)
     try:
-        return core_library.load_library(_resolve_library_path(project, project_path))
-    except (OSError, ValueError):
+        return core_library.load_library(path)
+    except (OSError, ValueError) as exc:
+        warnings.warn(
+            f"could not load character library from {path}: {exc}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         return CharacterLibrary()
 
 

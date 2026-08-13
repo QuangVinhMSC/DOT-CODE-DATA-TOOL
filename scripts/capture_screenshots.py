@@ -9,9 +9,12 @@ Usage::
 
     python scripts/capture_screenshots.py
 
-Runs headless: forces ``QT_QPA_PLATFORM=offscreen`` before any Qt import if the caller has
-not already set it, so this also works unattended in CI. Every wait loop below pumps the Qt
-event loop under a hard timeout, so a stalled render can never hang the process.
+Uses the machine's native Qt platform plugin by default -- screenshots taken through
+``offscreen`` have no fonts registered on this environment and every label renders as tofu
+boxes, which defeats the point of a screenshot. Falls back to ``offscreen`` only when no
+native platform is available (headless CI with no display server) or when the caller has
+already set ``QT_QPA_PLATFORM`` themselves, which is always respected. Every wait loop below
+pumps the Qt event loop under a hard timeout, so a stalled render can never hang the process.
 """
 
 from __future__ import annotations
@@ -21,18 +24,33 @@ import sys
 import time
 from pathlib import Path
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+
+def _select_qpa_platform() -> None:
+    """Choose a Qt platform plugin without overriding one the caller already chose.
+
+    Windows and macOS always have a native platform plugin available, screen or no screen.
+    On Linux, the native (xcb/wayland) plugin needs a running display server, so this only
+    lets Qt pick it when ``DISPLAY`` or ``WAYLAND_DISPLAY`` is set; otherwise it falls back
+    to ``offscreen`` so the script still runs unattended in headless CI.
+    """
+    if "QT_QPA_PLATFORM" in os.environ:
+        return
+    if sys.platform.startswith("win") or sys.platform == "darwin":
+        return
+    if os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+        return
+    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+
+
+_select_qpa_platform()
+
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from dotcode.core import library as core_library  # noqa: E402
-from dotcode.core import migrate  # noqa: E402
-from dotcode.gui.app import MainWindow  # noqa: E402
-from dotcode.gui.context import AppContext  # noqa: E402
+from dotcode.gui.app import MainWindow, build_context  # noqa: E402
 from dotcode.gui.preview_worker import PreviewResult  # noqa: E402
 
 #: The most representative shipped preset -- a realistic project beats the empty default.
@@ -55,21 +73,6 @@ _TIMEOUT_S = 20.0
 _POLL_S = 0.02
 
 
-def _load_context(preset_path: Path) -> AppContext:
-    """Load ``preset_path`` and its library, both resolved against the repo root.
-
-    Not ``dotcode.gui.app.build_context``: that resolves ``library_path`` relative to the
-    *project file's* directory, but shipped presets record ``library_path`` relative to the
-    repo root (as ``data/characters/default.json``, matching ``tests/test_presets.py`` and
-    ``Project.library_path``'s own default) -- resolving it against ``data/presets/`` would
-    silently fall back to an empty library. Loading it explicitly here sidesteps that.
-    """
-    project = migrate.load_project(preset_path)
-    lib_path = REPO_ROOT / project.library_path
-    lib = core_library.load_library(lib_path)
-    return AppContext(project, lib, project_path=preset_path, library_path=lib_path)
-
-
 def _pump(app: QApplication, condition, timeout_s: float = _TIMEOUT_S) -> bool:
     """Process events until ``condition()`` is true or ``timeout_s`` elapses (hard bound)."""
     deadline = time.monotonic() + timeout_s
@@ -83,10 +86,16 @@ def _pump(app: QApplication, condition, timeout_s: float = _TIMEOUT_S) -> bool:
 
 
 def main() -> int:
+    # ``Project.library_path`` in the shipped presets ("data/characters/default.json") is
+    # only guaranteed to resolve via the shared resolver's cwd fallback when the cwd is the
+    # repo root -- chdir here so this script produces the same result regardless of where
+    # it was invoked from.
+    os.chdir(REPO_ROOT)
+
     app = QApplication.instance() or QApplication(sys.argv[:1])
     app.setApplicationName("dotcode")
 
-    ctx = _load_context(PRESET_PATH)
+    ctx = build_context(PRESET_PATH)
     window = MainWindow(ctx)
     window.resize(1280, 860)
 

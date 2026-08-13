@@ -67,6 +67,65 @@ def test_add_char_accepts_unusual_dimensions(lib):
     assert (tpl.rows, tpl.cols) == (9, 4)
 
 
+def test_remove_char_leaves_unused_placeholder_and_keeps_other_indices(lib):
+    before = library.classes_map(lib)
+    a_id = lib.templates["A"].class_id
+
+    removed = library.remove_char(lib, "A")
+
+    assert removed.char == "A"
+    assert removed.class_id == a_id
+    assert "A" not in lib.templates
+    after_list = library.classes_list(lib)
+    assert after_list[a_id] == f"__unused_{a_id}__"
+    for class_id, char in before.items():
+        if class_id == a_id:
+            continue
+        assert after_list[class_id] == char
+    library._check_consistency(lib)
+
+
+def test_remove_char_does_not_lower_next_class_id(lib):
+    next_before = lib.next_class_id
+    library.remove_char(lib, "A")
+    assert lib.next_class_id == next_before
+
+    tpl = library.add_char(lib, "#", rows=1, cols=1, grid=["1"])
+    assert tpl.class_id == next_before  # fresh id, never the retired one
+
+
+def test_remove_char_rejects_missing_character(lib):
+    with pytest.raises(ValueError, match="not found"):
+        library.remove_char(lib, "?")
+
+
+def test_rename_char_preserves_class_id_and_key(lib, tmp_path):
+    a_id = lib.templates["A"].class_id
+
+    tpl = library.rename_char(lib, "A", "Alpha")
+
+    assert tpl.char == "Alpha"
+    assert tpl.class_id == a_id
+    assert "A" not in lib.templates
+    assert lib.templates["Alpha"] is tpl
+    library._check_consistency(lib)
+
+    out = tmp_path / "renamed.json"
+    library.save_library(lib, out)
+    again = library.load_library(out)
+    assert again.templates["Alpha"].class_id == a_id
+
+
+def test_rename_char_rejects_missing_source(lib):
+    with pytest.raises(ValueError, match="not found"):
+        library.rename_char(lib, "?", "Y")
+
+
+def test_rename_char_rejects_existing_target(lib):
+    with pytest.raises(ValueError, match="already exists"):
+        library.rename_char(lib, "A", "B")
+
+
 def test_classes_list_leaves_placeholders_for_gaps():
     lib = CharacterLibrary(
         name="sparse",
@@ -116,3 +175,127 @@ def test_write_classes_txt(tmp_path, lib):
     lines = out.read_text(encoding="utf-8").strip().split("\n")
     assert len(lines) == 64
     assert lines[36] == "A"
+
+
+# --------------------------------------------------------------------------------------
+# CLI: lib remove / lib rename
+# --------------------------------------------------------------------------------------
+
+
+def test_cli_lib_remove_end_to_end(tmp_path, lib):
+    from dotcode import cli
+
+    a_id = lib.templates["A"].class_id
+    lib_path = tmp_path / "lib.json"
+    library.save_library(lib, lib_path)
+
+    assert cli.main(["lib", "--library", str(lib_path), "remove", "--char", "A"]) == 0
+
+    on_disk = library.load_library(lib_path)
+    assert "A" not in on_disk.templates
+    assert on_disk.next_class_id == lib.next_class_id
+    assert library.classes_list(on_disk)[a_id] == f"__unused_{a_id}__"
+
+
+def test_cli_lib_remove_missing_char_errors(tmp_path, lib):
+    from dotcode import cli
+
+    lib_path = tmp_path / "lib.json"
+    library.save_library(lib, lib_path)
+
+    assert cli.main(["lib", "--library", str(lib_path), "remove", "--char", "?"]) == 1
+
+
+def test_cli_lib_rename_end_to_end(tmp_path, lib):
+    from dotcode import cli
+
+    a_id = lib.templates["A"].class_id
+    lib_path = tmp_path / "lib.json"
+    library.save_library(lib, lib_path)
+
+    assert cli.main(
+        ["lib", "--library", str(lib_path), "rename", "--from", "A", "--to", "Alpha"]
+    ) == 0
+
+    on_disk = library.load_library(lib_path)
+    assert "A" not in on_disk.templates
+    assert on_disk.templates["Alpha"].class_id == a_id
+
+
+def test_cli_lib_rename_onto_existing_errors(tmp_path, lib):
+    from dotcode import cli
+
+    lib_path = tmp_path / "lib.json"
+    library.save_library(lib, lib_path)
+
+    assert cli.main(
+        ["lib", "--library", str(lib_path), "rename", "--from", "A", "--to", "B"]
+    ) == 1
+
+
+# --------------------------------------------------------------------------------------
+# resolve_library_path: one resolution rule shared by every caller
+# --------------------------------------------------------------------------------------
+
+
+def test_resolve_library_path_absolute_wins_regardless_of_project(tmp_path):
+    target = tmp_path / "somewhere" / "lib.json"
+    target.parent.mkdir(parents=True)
+    target.write_text("{}", encoding="utf-8")
+
+    project_dir = tmp_path / "project_dir"
+    project_dir.mkdir()
+    project_path = project_dir / "p.dcgen.json"
+
+    resolved = library.resolve_library_path(str(target), project_path)
+    assert resolved == target
+
+
+def test_resolve_library_path_prefers_project_relative_over_cwd(tmp_path, monkeypatch):
+    project_dir = tmp_path / "proj"
+    project_dir.mkdir()
+    project_path = project_dir / "p.dcgen.json"
+    (project_dir / "lib.json").write_text('{"project": true}', encoding="utf-8")
+
+    cwd_dir = tmp_path / "cwd"
+    cwd_dir.mkdir()
+    (cwd_dir / "lib.json").write_text('{"cwd": true}', encoding="utf-8")
+    monkeypatch.chdir(cwd_dir)
+
+    resolved = library.resolve_library_path("lib.json", project_path)
+    assert resolved == project_dir / "lib.json"
+
+
+def test_resolve_library_path_falls_back_to_cwd_when_project_relative_missing(
+    tmp_path, monkeypatch
+):
+    project_dir = tmp_path / "proj"
+    project_dir.mkdir()
+    project_path = project_dir / "p.dcgen.json"
+    # no lib.json next to the project
+
+    cwd_dir = tmp_path / "cwd"
+    cwd_dir.mkdir()
+    (cwd_dir / "lib.json").write_text('{"cwd": true}', encoding="utf-8")
+    monkeypatch.chdir(cwd_dir)
+
+    resolved = library.resolve_library_path("lib.json", project_path)
+    assert resolved == cwd_dir / "lib.json"
+
+
+def test_resolve_library_path_with_no_project_path_uses_cwd(tmp_path, monkeypatch):
+    cwd_dir = tmp_path / "cwd"
+    cwd_dir.mkdir()
+    (cwd_dir / "lib.json").write_text('{"cwd": true}', encoding="utf-8")
+    monkeypatch.chdir(cwd_dir)
+
+    resolved = library.resolve_library_path("lib.json", None)
+    assert resolved == cwd_dir / "lib.json"
+
+
+def test_resolve_library_path_returns_cwd_candidate_when_nothing_exists(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    resolved = library.resolve_library_path("missing/lib.json", None)
+    assert resolved == tmp_path / "missing" / "lib.json"

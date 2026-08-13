@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: dotcode
+Version: 0.1.0
+Summary: Synthetic dot-matrix code dataset generator
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: opencv-python
+Requires-Dist: pillow
+Requires-Dist: pydantic>=2
+Requires-Dist: PySide6
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"

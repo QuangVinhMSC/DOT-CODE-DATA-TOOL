@@ -1,0 +1,3 @@
+[console_scripts]
+dotcode = dotcode.cli:main
+dotcode-gui = dotcode.gui.app:main

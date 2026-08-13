@@ -5,8 +5,13 @@ dotcode gen      --project p.dcgen.json [--count N] [--seed S] [--out DIR] [--wo
 dotcode preview  --project p.dcgen.json [--index I] [--char C] [--show-boxes]
                  [--show-visible] [--save out.png]
 dotcode export   --project p.dcgen.json --from DIR --format yolo|yolo_obb|coco|voc|ocr
-dotcode lib      list | add --char A --rows 7 --cols 5 --grid 10001,...
+dotcode lib      list | show --char A | add --char A --rows 7 --cols 5 --grid 10001,...
+                 | remove --char A | rename --from A --to B
 ```
+
+``remove`` retires the character's ``class_id`` permanently rather than reusing it, and
+``rename`` keeps it -- both for the same reason ``add`` only ever appends: a class id that
+moves silently invalidates every label exported before it moved.
 
 **This module must produce a dataset with no GUI import.** ``tests/test_headless.py``
 imports it with ``PySide6`` blocked from ``sys.modules``; nothing here may reach into
@@ -46,7 +51,15 @@ _C_CODE = (255, 80, 200)
 
 def _load(args) -> tuple[Project, object]:
     project = load_project(args.project) if args.project else default_project()
-    lib_path = getattr(args, "library", None) or project.library_path or DEFAULT_LIB
+    explicit = getattr(args, "library", None)
+    if explicit:
+        # An explicit --library is the user pointing at a file from where they are
+        # standing; it is never reinterpreted against the project's directory.
+        lib_path: str | Path = Path(explicit)
+    else:
+        lib_path = lib_mod.resolve_library_path(
+            project.library_path or DEFAULT_LIB, getattr(args, "project", None)
+        )
     return project, lib_mod.load_library(lib_path)
 
 
@@ -232,6 +245,21 @@ def cmd_lib(args) -> int:
               f"(rows={tpl.rows} cols={tpl.cols}) -> {path}")
         return 0
 
+    if args.lib_cmd == "remove":
+        tpl = lib_mod.remove_char(lib, args.char)
+        lib_mod.save_library(lib, path)
+        print(f"removed {tpl.char!r}, retired class_id {tpl.class_id} -> {path}")
+        print(f"  warning: class_id {tpl.class_id} is permanently retired and will "
+              f"appear as __unused_{tpl.class_id}__ in classes.txt")
+        return 0
+
+    if args.lib_cmd == "rename":
+        tpl = lib_mod.rename_char(lib, args.from_char, args.to)
+        lib_mod.save_library(lib, path)
+        print(f"renamed {args.from_char!r} -> {tpl.char!r}  "
+              f"(class_id {tpl.class_id} preserved) -> {path}")
+        return 0
+
     if args.lib_cmd == "show":
         tpl = lib.templates.get(args.char)
         if tpl is None:
@@ -310,6 +338,11 @@ def build_parser() -> argparse.ArgumentParser:
     add.add_argument("--cols", type=int, required=True, help="matrix WIDTH")
     add.add_argument("--grid", required=True,
                      help="comma-separated rows of 0/1, e.g. 10001,11111,10001")
+    remove = lsub.add_parser("remove")
+    remove.add_argument("--char", required=True)
+    rename = lsub.add_parser("rename")
+    rename.add_argument("--from", required=True, dest="from_char")
+    rename.add_argument("--to", required=True)
     lb.set_defaults(func=cmd_lib)
 
     i = sub.add_parser("init", help="write a starter project file")

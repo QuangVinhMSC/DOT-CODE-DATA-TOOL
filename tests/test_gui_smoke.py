@@ -14,6 +14,7 @@ run works on a machine with no display, not only the documented
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import pytest
 
@@ -23,8 +24,9 @@ pytest.importorskip("PySide6", reason="GUI smoke tests require PySide6")
 
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
+from dotcode.core.migrate import load_project  # noqa: E402
 from dotcode.core.models import default_project  # noqa: E402
-from dotcode.gui.app import MainWindow  # noqa: E402
+from dotcode.gui.app import MainWindow, _load_library_for  # noqa: E402
 from dotcode.gui.context import AppContext  # noqa: E402
 from dotcode.gui.tab_augment import AugmentTab  # noqa: E402
 from dotcode.gui.tab_batch import BatchTab  # noqa: E402
@@ -32,6 +34,9 @@ from dotcode.gui.tab_editor import EditorTab  # noqa: E402
 from dotcode.gui.tab_layout import LayoutTab  # noqa: E402
 
 TAB_CLASSES = (EditorTab, LayoutTab, AugmentTab, BatchTab)
+
+PRESET_DIR = Path(__file__).resolve().parent.parent / "data" / "presets"
+PRESET_PATHS = sorted(PRESET_DIR.glob("*.dcgen.json"))
 
 
 @pytest.fixture(scope="session")
@@ -91,6 +96,78 @@ def test_main_window_new_project_resets_the_tabs(qapp, lib, tmp_path):
         window.batch_tab.shutdown()
         window.ctx.shutdown()
         window.deleteLater()
+
+
+def test_batch_workers_box_is_gui_local(ctx):
+    """Tab 4's worker-count spin box is a machine-local runtime knob, not a project field.
+
+    plan.md contract: OutputSpec feeds project_hash, so worker count must never land there
+    or the same dataset would hash differently depending on the machine's core count.
+    """
+    tab = BatchTab(ctx)
+    try:
+        before = ctx.project.model_dump()
+        was_dirty = ctx.dirty
+        tab._workers_box.setValue(min(4, tab._workers_box.maximum()))
+        assert ctx.project.model_dump() == before
+        assert ctx.dirty == was_dirty
+
+        tab.refresh_from_project()
+        assert tab._workers_box.value() == min(4, tab._workers_box.maximum())
+        assert "workers" not in ctx.project.output.model_dump()
+    finally:
+        tab.shutdown()
+        tab.deleteLater()
+
+
+def test_batch_runner_forwards_worker_count(ctx, monkeypatch):
+    """The selected worker count must reach ``generate_dataset`` via ``_BatchRunner``."""
+    import threading
+
+    from dotcode.gui import tab_batch as tab_batch_module
+
+    captured: dict[str, object] = {}
+
+    def fake_generate_dataset(project, lib, progress_cb=None, workers=1, cancel_cb=None):
+        captured["workers"] = workers
+        return {"count": 0, "out_dir": str(project.output.out_dir), "exporters": []}
+
+    monkeypatch.setattr(tab_batch_module, "generate_dataset", fake_generate_dataset)
+
+    runner = tab_batch_module._BatchRunner(
+        ctx.project.model_copy(deep=True),
+        ctx.lib.model_copy(deep=True),
+        threading.Event(),
+        workers=3,
+    )
+    runner.run()
+    assert captured["workers"] == 3
+
+
+@pytest.mark.parametrize("preset_path", PRESET_PATHS, ids=lambda p: p.name)
+def test_gui_loads_shipped_preset_library_with_all_characters(preset_path: Path):
+    """Loading a shipped preset through the GUI path must find its full library (§2.8).
+
+    ``Project.library_path`` in the shipped presets is recorded relative to the *project
+    file's own directory* (e.g. ``data/characters/default.json`` from a project living in
+    ``data/presets/``), not relative to the current working directory. Before the shared
+    resolver, ``_resolve_library_path`` joined it to the cwd, which for a preset opened
+    from ``data/presets/`` produced a nonexistent ``data/presets/data/characters/...`` path
+    and silently degraded to an empty, 0-template library -- the same preset opened fine
+    from the CLI. This must fail against that pre-fix behaviour.
+    """
+    project = load_project(preset_path)
+    lib = _load_library_for(project, preset_path)
+    assert len(lib.templates) == 64
+
+
+def test_gui_missing_library_degrades_to_empty_and_warns(tmp_path):
+    """A genuinely missing library must not be fatal, but it must not be silent either."""
+    project = default_project()
+    project.library_path = "no/such/library.json"
+    with pytest.warns(RuntimeWarning, match="library.json"):
+        lib = _load_library_for(project, tmp_path / "project.dcgen.json")
+    assert len(lib.templates) == 0
 
 
 def test_seed_box_round_trips_through_the_project(qapp, lib):

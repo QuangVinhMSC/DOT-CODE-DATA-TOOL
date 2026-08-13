@@ -1,0 +1,9 @@
+numpy
+opencv-python
+pillow
+pydantic>=2
+PySide6
+
+[dev]
+pytest
+pytest-cov

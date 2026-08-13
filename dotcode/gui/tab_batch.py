@@ -9,6 +9,10 @@ coalescing and cancelling them; a 100k-sample run is neither coalescable nor int
 at cell granularity, and parking it in that queue would block every preview in the
 application for the duration. The one thing this tab does put through the shared worker is
 the **estimate**, which is exactly five ordinary sample renders and must not write anything.
+From that batch ``QThread``, ``generate_dataset`` may itself fan out to a ``ProcessPoolExecutor``
+when the GUI-local worker-count spin box is above 1; the shared preview worker used by every
+other tab stays single-threaded regardless, so interactive previews are never contended for
+CPU by the pool.
 
 **The progress callback runs on the batch thread.** ``generate_dataset`` calls
 ``progress_cb(written, count)`` from inside its own loop, so it may not touch a widget; it
@@ -28,6 +32,7 @@ emitted, and how many it dropped for falling under a visibility threshold.
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -80,6 +85,10 @@ _THUMBNAIL_INTERVAL_S = 0.4
 #: is checked once per sample, so the bound is "one sample", not "the rest of the run".
 _SHUTDOWN_WAIT_MS = 30_000
 
+#: Upper bound for the worker-count spin box. This is a machine-local runtime knob, not a
+#: project field -- see the module docstring and _run_group().
+_MAX_WORKERS = max(1, os.cpu_count() or 1)
+
 
 def _format_duration(seconds: float) -> str:
     """``4512.0 -> '1 h 15 m 12 s'`` -- projected wall times are useless in raw seconds."""
@@ -107,12 +116,17 @@ class _BatchRunner(QObject):
     failed = Signal(str)
 
     def __init__(
-        self, project: Project, lib: CharacterLibrary, cancel_event: threading.Event
+        self,
+        project: Project,
+        lib: CharacterLibrary,
+        cancel_event: threading.Event,
+        workers: int = 1,
     ) -> None:
         super().__init__()
         self._project = project
         self._lib = lib
         self._cancel = cancel_event
+        self._workers = workers
         self._last_thumbnail_at = 0.0
         self._out_dir = Path(project.output.out_dir)
         self._ext = project.output.image_format
@@ -124,7 +138,7 @@ class _BatchRunner(QObject):
                 self._project,
                 self._lib,
                 progress_cb=self._on_progress,
-                workers=1,
+                workers=self._workers,
                 cancel_cb=self._cancel.is_set,
             )
         except Exception as exc:  # a failed run reports, it does not take the GUI down
@@ -168,6 +182,7 @@ class BatchTab(QWidget):
         self._thread: QThread | None = None
         self._runner: _BatchRunner | None = None
         self._cancel_event: threading.Event | None = None
+        self._run_workers = 1
 
         self._estimate_token = 0
         self._estimate_marks: list[float] = []
@@ -269,6 +284,30 @@ class BatchTab(QWidget):
     def _run_group(self) -> QWidget:
         box = QGroupBox("Run", self)
         layout = QVBoxLayout(box)
+
+        workers_row = QFormLayout()
+        self._workers_box = QSpinBox(box)
+        self._workers_box.setRange(1, _MAX_WORKERS)
+        self._workers_box.setValue(1)
+        self._workers_box.setToolTip(
+            "Process-pool worker count for this run. This is a machine-local runtime "
+            "setting, not part of the project -- it is not saved with the project and "
+            "does not change the generated dataset (project_hash, images, labels are "
+            "identical either way), only how fast it is produced."
+        )
+        workers_row.addRow("workers (this machine only)", self._workers_box)
+        layout.addLayout(workers_row)
+
+        workers_note = QLabel(
+            "Output is byte-identical regardless of worker count -- the train/val split "
+            "and every sample's pixels depend only on OutputSpec fields, never on how many "
+            "processes rendered it. Memory scales with workers × SSAA (roughly 20 MB "
+            "per float32 layer per worker at SSAA 4, ~78 MB at SSAA 8).",
+            box,
+        )
+        workers_note.setWordWrap(True)
+        workers_note.setEnabled(False)
+        layout.addWidget(workers_note)
 
         buttons = QHBoxLayout()
         self._run_button = QPushButton("Run", box)
@@ -438,6 +477,10 @@ class BatchTab(QWidget):
         project = self._ctx.project.model_copy(deep=True)
         lib = self._ctx.lib.model_copy(deep=True)
         count = int(project.output.count)
+        # Read once, at click time -- like the deep-copied project/lib, a mid-run change to
+        # the spin box must not affect the run already handed to the batch thread.
+        workers = self._workers_box.value()
+        self._run_workers = workers
 
         self._report.setRowCount(0)
         self._progress.setRange(0, max(count, 1))
@@ -445,11 +488,12 @@ class BatchTab(QWidget):
         self._thumbnail.set_quality_text(f"batch output (SSAA {project.output.ssaa})")
         self._log_line(
             f"run: {count} sample(s) -> {project.output.out_dir} "
-            f"[exporters: {', '.join(project.output.exporters) or 'none'}]"
+            f"[exporters: {', '.join(project.output.exporters) or 'none'}] "
+            f"[workers: {workers}]"
         )
 
         self._cancel_event = threading.Event()
-        self._runner = _BatchRunner(project, lib, self._cancel_event)
+        self._runner = _BatchRunner(project, lib, self._cancel_event, workers=workers)
         self._thread = QThread(self)
         self._thread.setObjectName("dotcode-batch-run")
         self._runner.moveToThread(self._thread)
@@ -468,13 +512,24 @@ class BatchTab(QWidget):
         self._run_button.setEnabled(not running)
         self._cancel_button.setEnabled(running)
         self._estimate_button.setEnabled(not running)
+        self._workers_box.setEnabled(not running)
 
     def _on_cancel(self) -> None:
         if self._cancel_event is None:
             return
         self._cancel_event.set()
         self._cancel_button.setEnabled(False)
-        self._log_line("cancel requested; stopping after the current sample")
+        if self._run_workers > 1:
+            # With workers > 1, generate_dataset's pool branch only checks cancel_cb while
+            # consuming pool.map results -- the pool has already been handed the whole
+            # payload, and breaking out still waits on in-flight futures. So this can take
+            # noticeably longer than "one sample" here.
+            self._log_line(
+                "cancel requested; with multiple workers this may take longer than one "
+                "sample to stop (in-flight work in the process pool must finish)"
+            )
+        else:
+            self._log_line("cancel requested; stopping after the current sample")
 
     def _on_progress(self, written: int, count: int) -> None:
         if self._progress.maximum() != max(count, 1):
@@ -602,10 +657,17 @@ class BatchTab(QWidget):
             return
         per_sample = (marks[-1] - marks[0]) / (len(marks) - 1)
         count = int(self._ctx.project.output.count)
+        workers = self._workers_box.value()
         text = (
             f"estimate: {per_sample:.3f} s/sample at SSAA {self._ctx.project.output.ssaa} "
-            f"-> {_format_duration(per_sample * count)} for {count} sample(s), "
-            "single worker, excluding export I/O"
+            f"-> {_format_duration(per_sample * count)} for {count} sample(s) measured "
+            "single-worker (through the shared preview worker), excluding export I/O"
+            + (
+                f"; the real run with {workers} workers should be faster, but this "
+                "projection is not divided by worker count"
+                if workers > 1
+                else ""
+            )
         )
         self._estimate_label.setText(text)
         self._log_line(text)

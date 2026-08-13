@@ -1,0 +1,403 @@
+{
+  "version": 3,
+  "library_path": "data/characters/default.json",
+  "style": {
+    "dot_diameter": 3.0,
+    "dot_diameter_jitter": {
+      "min": 0.85,
+      "max": 1.15,
+      "dist": "uniform"
+    },
+    "pitch_x": 5.0,
+    "pitch_y": 5.0,
+    "pitch_jitter_x": {
+      "min": -0.4,
+      "max": 0.4,
+      "dist": "uniform"
+    },
+    "pitch_jitter_y": {
+      "min": -0.4,
+      "max": 0.4,
+      "dist": "uniform"
+    },
+    "dot_aspect": {
+      "min": 1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "dot_angle": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "dot_alpha_jitter": {
+      "min": 0.9,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "ink_gray_jitter": {
+      "min": 0.95,
+      "max": 1.05,
+      "dist": "uniform"
+    }
+  },
+  "style_overrides": {},
+  "layout": {
+    "lines": [
+      {
+        "source": "pattern",
+        "pattern": "EXP:0826",
+        "slots": null,
+        "pattern_hint": null,
+        "align": "left"
+      },
+      {
+        "source": "pattern",
+        "pattern": "LOT-4471A",
+        "slots": null,
+        "pattern_hint": null,
+        "align": "left"
+      }
+    ],
+    "char_spacing": 1.0,
+    "char_spacing_jitter": {
+      "min": -0.05,
+      "max": 0.05,
+      "dist": "uniform"
+    },
+    "line_spacing": 64.0,
+    "line_spacing_jitter": {
+      "min": -0.5,
+      "max": 0.5,
+      "dist": "uniform"
+    },
+    "char_baseline_jitter": {
+      "min": -0.3,
+      "max": 0.3,
+      "dist": "uniform"
+    },
+    "char_rotation_jitter": {
+      "min": -1.5,
+      "max": 1.5,
+      "dist": "uniform"
+    },
+    "baseline_mode": "center"
+  },
+  "defects": {
+    "missing": {
+      "enabled": true,
+      "mode": "percent",
+      "count": {
+        "min": 0,
+        "max": 3
+      },
+      "percent": {
+        "min": 0.0,
+        "max": 2.0,
+        "dist": "uniform"
+      },
+      "clustering": 0.0
+    },
+    "abnormal": {
+      "enabled": true,
+      "mode": "percent",
+      "count": {
+        "min": 0,
+        "max": 3
+      },
+      "percent": {
+        "min": 0.0,
+        "max": 1.5,
+        "dist": "uniform"
+      },
+      "enlarge_prob": 0.5,
+      "enlarge_factor": {
+        "min": 1.3,
+        "max": 2.0,
+        "dist": "uniform"
+      },
+      "shrink_factor": {
+        "min": 0.4,
+        "max": 0.7,
+        "dist": "uniform"
+      }
+    },
+    "nozzle": {
+      "enabled": false,
+      "band_prob": 0.0,
+      "band_count": {
+        "min": 1,
+        "max": 1
+      },
+      "band_half_height": {
+        "min": 1.5,
+        "max": 4.0,
+        "dist": "uniform"
+      },
+      "band_alpha": {
+        "min": 0.2,
+        "max": 0.6,
+        "dist": "uniform"
+      },
+      "band_scale": {
+        "min": 0.5,
+        "max": 0.85,
+        "dist": "uniform"
+      },
+      "blocked_prob": 0.0
+    },
+    "displacement": {
+      "min": 0.0,
+      "max": 0.15,
+      "dist": "uniform"
+    }
+  },
+  "geometric": {
+    "rotation": {
+      "min": -3.0,
+      "max": 3.0,
+      "dist": "uniform"
+    },
+    "aspect": {
+      "min": 1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "shear_x": {
+      "min": -1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "shear_y": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "perspective": {
+      "min": 0.0,
+      "max": 0.02,
+      "dist": "uniform"
+    },
+    "flip_h_prob": 0.0,
+    "flip_v_prob": 0.0
+  },
+  "deform": {
+    "arc": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "wave_amplitude": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "wave_length": {
+      "min": 50.0,
+      "max": 50.0,
+      "dist": "uniform"
+    },
+    "wave_phase": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "elastic_alpha": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "elastic_sigma": {
+      "min": 10.0,
+      "max": 10.0,
+      "dist": "uniform"
+    },
+    "inherit_background_arc": true
+  },
+  "ink_aug": {
+    "dilate": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "erode": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "bleed": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "fragment_strength": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "each_prob": {
+      "dilate": 0.0,
+      "erode": 0.0,
+      "bleed": 0.0,
+      "fragment": 0.0
+    }
+  },
+  "image_aug": {
+    "gaussian_blur": {
+      "min": 0.3,
+      "max": 0.8,
+      "dist": "uniform"
+    },
+    "motion_blur_len": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "motion_blur_angle": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "defocus_radius": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "gauss_noise_sigma": {
+      "min": 1.0,
+      "max": 4.0,
+      "dist": "uniform"
+    },
+    "poisson_scale": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "exposure": {
+      "min": 1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "brightness": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "contrast": {
+      "min": 1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "gamma": {
+      "min": 1.0,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "illumination_gradient": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "shadow_strength": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "color_shift": {
+      "min": 0.0,
+      "max": 0.0,
+      "dist": "uniform"
+    },
+    "jpeg_quality": {
+      "min": 90,
+      "max": 95
+    },
+    "each_prob": {
+      "gaussian_blur": 0.5,
+      "motion_blur": 0.0,
+      "defocus": 0.0,
+      "gauss_noise": 0.4,
+      "poisson_noise": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "gamma": 0.0,
+      "illumination": 0.0,
+      "shadow": 0.0,
+      "color_shift": 0.0,
+      "jpeg": 0.0
+    }
+  },
+  "background": {
+    "mode": "synthetic",
+    "material": "carton",
+    "solid_gray": {
+      "min": 200.0,
+      "max": 220.0,
+      "dist": "uniform"
+    },
+    "image_dir": null,
+    "arc_hint": null,
+    "out_size": [
+      640,
+      480
+    ],
+    "code_scale": {
+      "min": 0.28,
+      "max": 0.35,
+      "dist": "uniform"
+    },
+    "code_pos_x": {
+      "min": 0.4,
+      "max": 0.6,
+      "dist": "uniform"
+    },
+    "code_pos_y": {
+      "min": 0.4,
+      "max": 0.6,
+      "dist": "uniform"
+    },
+    "allow_offscreen": false,
+    "ink_gray": {
+      "min": 0.0,
+      "max": 30.0,
+      "dist": "uniform"
+    },
+    "ink_opacity": {
+      "min": 0.85,
+      "max": 1.0,
+      "dist": "uniform"
+    },
+    "ink_polarity": "auto",
+    "blend": "multiply",
+    "min_contrast": 0.15
+  },
+  "annotation": {
+    "char_pad": 1.0,
+    "line_pad": 1.0,
+    "code_pad": 2.0,
+    "min_visibility_char": 0.3,
+    "min_visibility_line": 0.5,
+    "min_visibility_code": 0.1,
+    "obb_partial_policy": "min_area_rect",
+    "ocr_min_line_visibility": 0.98,
+    "ocr_min_char_visibility": 0.9,
+    "record_dropped": true,
+    "record_visible_dot_counts": true
+  },
+  "output": {
+    "out_dir": "output/expiry_date_carton",
+    "count": 20,
+    "base_seed": 101,
+    "ssaa": 4,
+    "preview_ssaa": 2,
+    "image_format": "jpg",
+    "jpeg_quality": 92,
+    "val_ratio": 0.0,
+    "split_seed": 12345,
+    "save_internal_json": true,
+    "exporters": [
+      "yolo"
+    ]
+  }
+}
