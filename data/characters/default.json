@@ -1,0 +1,1329 @@
+{
+  "version": 1,
+  "name": "default",
+  "next_class_id": 64,
+  "templates": {
+    "0": {
+      "char": "0",
+      "class_id": 0,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10011",
+        "10101",
+        "11001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "1": {
+      "char": "1",
+      "class_id": 1,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00100",
+        "01100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "2": {
+      "char": "2",
+      "class_id": 2,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "00001",
+        "00010",
+        "00100",
+        "01000",
+        "11111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "3": {
+      "char": "3",
+      "class_id": 3,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "00010",
+        "00100",
+        "00010",
+        "00001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "4": {
+      "char": "4",
+      "class_id": 4,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00010",
+        "00110",
+        "01010",
+        "10010",
+        "11111",
+        "00010",
+        "00010"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "5": {
+      "char": "5",
+      "class_id": 5,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "10000",
+        "11110",
+        "00001",
+        "00001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "6": {
+      "char": "6",
+      "class_id": 6,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00110",
+        "01000",
+        "10000",
+        "11110",
+        "10001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "7": {
+      "char": "7",
+      "class_id": 7,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "00001",
+        "00010",
+        "00100",
+        "01000",
+        "01000",
+        "01000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "8": {
+      "char": "8",
+      "class_id": 8,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10001",
+        "01110",
+        "10001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "9": {
+      "char": "9",
+      "class_id": 9,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10001",
+        "01111",
+        "00001",
+        "00010",
+        "01100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "digit"
+      ]
+    },
+    "a": {
+      "char": "a",
+      "class_id": 10,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "01110",
+        "00001",
+        "01111",
+        "10001",
+        "01111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "b": {
+      "char": "b",
+      "class_id": 11,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10000",
+        "10000",
+        "11110",
+        "10001",
+        "10001",
+        "10001",
+        "11110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "c": {
+      "char": "c",
+      "class_id": 12,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "01110",
+        "10000",
+        "10000",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "d": {
+      "char": "d",
+      "class_id": 13,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00001",
+        "00001",
+        "01111",
+        "10001",
+        "10001",
+        "10001",
+        "01111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "e": {
+      "char": "e",
+      "class_id": 14,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "01110",
+        "10001",
+        "11111",
+        "10000",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "f": {
+      "char": "f",
+      "class_id": 15,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00110",
+        "01001",
+        "01000",
+        "11100",
+        "01000",
+        "01000",
+        "01000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "g": {
+      "char": "g",
+      "class_id": 16,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "01111",
+        "10001",
+        "10001",
+        "01111",
+        "00001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "h": {
+      "char": "h",
+      "class_id": 17,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10000",
+        "10000",
+        "11110",
+        "10001",
+        "10001",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "i": {
+      "char": "i",
+      "class_id": 18,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00100",
+        "00000",
+        "01100",
+        "00100",
+        "00100",
+        "00100",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "j": {
+      "char": "j",
+      "class_id": 19,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00010",
+        "00000",
+        "00110",
+        "00010",
+        "00010",
+        "10010",
+        "01100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "k": {
+      "char": "k",
+      "class_id": 20,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10000",
+        "10000",
+        "10010",
+        "10100",
+        "11000",
+        "10100",
+        "10010"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "l": {
+      "char": "l",
+      "class_id": 21,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "m": {
+      "char": "m",
+      "class_id": 22,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "11010",
+        "10101",
+        "10101",
+        "10101",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "n": {
+      "char": "n",
+      "class_id": 23,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "11110",
+        "10001",
+        "10001",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "o": {
+      "char": "o",
+      "class_id": 24,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "p": {
+      "char": "p",
+      "class_id": 25,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10000",
+        "10000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "q": {
+      "char": "q",
+      "class_id": 26,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "01111",
+        "10001",
+        "10001",
+        "01111",
+        "00001",
+        "00001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "r": {
+      "char": "r",
+      "class_id": 27,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "10110",
+        "11001",
+        "10000",
+        "10000",
+        "10000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "s": {
+      "char": "s",
+      "class_id": 28,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "01111",
+        "10000",
+        "01110",
+        "00001",
+        "11110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "t": {
+      "char": "t",
+      "class_id": 29,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01000",
+        "01000",
+        "11100",
+        "01000",
+        "01000",
+        "01001",
+        "00110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "u": {
+      "char": "u",
+      "class_id": 30,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "10001",
+        "10001",
+        "10001",
+        "10011",
+        "01101"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "v": {
+      "char": "v",
+      "class_id": 31,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "10001",
+        "10001",
+        "10001",
+        "01010",
+        "00100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "w": {
+      "char": "w",
+      "class_id": 32,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "10001",
+        "10001",
+        "10101",
+        "10101",
+        "01010"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "x": {
+      "char": "x",
+      "class_id": 33,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "10001",
+        "01010",
+        "00100",
+        "01010",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "y": {
+      "char": "y",
+      "class_id": 34,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "10001",
+        "10001",
+        "10001",
+        "01111",
+        "00001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "z": {
+      "char": "z",
+      "class_id": 35,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00000",
+        "00000",
+        "11111",
+        "00010",
+        "00100",
+        "01000",
+        "11111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "lower",
+        "alpha"
+      ]
+    },
+    "A": {
+      "char": "A",
+      "class_id": 36,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "B": {
+      "char": "B",
+      "class_id": 37,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10001",
+        "10001",
+        "11110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "C": {
+      "char": "C",
+      "class_id": 38,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10000",
+        "10000",
+        "10000",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "D": {
+      "char": "D",
+      "class_id": 39,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11100",
+        "10010",
+        "10001",
+        "10001",
+        "10001",
+        "10010",
+        "11100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "E": {
+      "char": "E",
+      "class_id": 40,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "10000",
+        "10000",
+        "11110",
+        "10000",
+        "10000",
+        "11111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "F": {
+      "char": "F",
+      "class_id": 41,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "10000",
+        "10000",
+        "11110",
+        "10000",
+        "10000",
+        "10000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "G": {
+      "char": "G",
+      "class_id": 42,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10000",
+        "10011",
+        "10001",
+        "10001",
+        "01111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "H": {
+      "char": "H",
+      "class_id": 43,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "I": {
+      "char": "I",
+      "class_id": 44,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "J": {
+      "char": "J",
+      "class_id": 45,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "00111",
+        "00010",
+        "00010",
+        "00010",
+        "00010",
+        "10010",
+        "01100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "K": {
+      "char": "K",
+      "class_id": 46,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10010",
+        "10100",
+        "11000",
+        "10100",
+        "10010",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "L": {
+      "char": "L",
+      "class_id": 47,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "11111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "M": {
+      "char": "M",
+      "class_id": 48,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "11011",
+        "10101",
+        "10101",
+        "10001",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "N": {
+      "char": "N",
+      "class_id": 49,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "11001",
+        "10101",
+        "10011",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "O": {
+      "char": "O",
+      "class_id": 50,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "P": {
+      "char": "P",
+      "class_id": 51,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10000",
+        "10000",
+        "10000"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "Q": {
+      "char": "Q",
+      "class_id": 52,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "10101",
+        "10010",
+        "01101"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "R": {
+      "char": "R",
+      "class_id": 53,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10100",
+        "10010",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "S": {
+      "char": "S",
+      "class_id": 54,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "01111",
+        "10000",
+        "10000",
+        "01110",
+        "00001",
+        "00001",
+        "11110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "T": {
+      "char": "T",
+      "class_id": 55,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "U": {
+      "char": "U",
+      "class_id": 56,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "V": {
+      "char": "V",
+      "class_id": 57,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01010",
+        "00100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "W": {
+      "char": "W",
+      "class_id": 58,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "10001",
+        "10101",
+        "10101",
+        "11011",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "X": {
+      "char": "X",
+      "class_id": 59,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "01010",
+        "00100",
+        "01010",
+        "10001",
+        "10001"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "Y": {
+      "char": "Y",
+      "class_id": 60,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "10001",
+        "10001",
+        "01010",
+        "00100",
+        "00100",
+        "00100",
+        "00100"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    "Z": {
+      "char": "Z",
+      "class_id": 61,
+      "rows": 7,
+      "cols": 5,
+      "grid": [
+        "11111",
+        "00001",
+        "00010",
+        "00100",
+        "01000",
+        "10000",
+        "11111"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "upper",
+        "alpha"
+      ]
+    },
+    ":": {
+      "char": ":",
+      "class_id": 62,
+      "rows": 3,
+      "cols": 1,
+      "grid": [
+        "1",
+        "0",
+        "1"
+      ],
+      "advance_cols": 2.0,
+      "row_offset": 0.0,
+      "tags": [
+        "punct"
+      ]
+    },
+    "-": {
+      "char": "-",
+      "class_id": 63,
+      "rows": 1,
+      "cols": 5,
+      "grid": [
+        "01110"
+      ],
+      "advance_cols": null,
+      "row_offset": 0.0,
+      "tags": [
+        "punct"
+      ]
+    }
+  }
+}
